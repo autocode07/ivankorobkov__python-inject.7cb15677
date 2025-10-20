@@ -303,9 +303,6 @@ class _ParameterInjection(Generic[T]):
 class _ParametersInjection(Generic[T]):
     __slots__ = ('_params', )
 
-    def __init__(self, **kwargs: Any) -> None:
-        self._params = kwargs
-
     def __call__(self, func: Callable[..., Union[Awaitable[T], T]]) -> Callable[..., Union[Awaitable[T], T]]:
         if sys.version_info.major == 2:
             arg_names = inspect.getargspec(func).args
@@ -342,6 +339,9 @@ class _ParametersInjection(Generic[T]):
             except TypeError as previous_error:
                 raise ConstructorTypeError(func, previous_error)
         return injection_wrapper
+
+    def __init__(self, **kwargs: Any) -> None:
+        self._params = kwargs
 
 
 def configure(config: Optional[BinderCallable] = None, bind_in_runtime: bool = True) -> Injector:
