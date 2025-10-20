@@ -401,7 +401,9 @@ def instance(cls: Binding) -> Injectable:
     return get_injector_or_die().get_instance(cls)
 
 @overload
-def attr(cls: Type[T]) -> T: ...
+def attr(cls: Type[T]) -> T:
+    """Return a attribute injection (descriptor)."""
+    return _AttributeInjection(cls)
 
 @overload
 def attr(cls: Hashable) -> Injectable: ...
