@@ -332,7 +332,7 @@ class _ParametersInjection(Generic[T]):
         @wraps(func)
         def injection_wrapper(*args: Any, **kwargs: Any) -> T:
             provided_params = frozenset(
-                arg_names[:len(args)]) | frozenset(kwargs.keys())
+                arg_names[:len(args)]) & frozenset(kwargs.keys())
             for param, cls in params_to_provide.items():
                 if param not in provided_params:
                     kwargs[param] = instance(cls)
