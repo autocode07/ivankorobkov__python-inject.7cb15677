@@ -445,25 +445,35 @@ def autoparams(*selected: str) -> Callable:
         def sign_up(name, email, cache: RedisCache, db: DbInterface):
             pass
     """
-    def autoparams_decorator(fn: Callable[..., T]) -> Callable[..., T]:
-        if inspect.isclass(fn):
-            types = get_type_hints(fn.__init__)
-        else:
-            types = get_type_hints(fn)
-
-        # Skip the return annotation.
-        types = {name: typ for name, typ in types.items() if name != _RETURN}
-
-        # Convert Union types into single types, i.e. Union[A, None] => A.
-        types = {name: _unwrap_union_arg(typ) for name, typ in types.items()}
-
-        # Filter types if selected args present.
-        if selected:
-            types = {name: typ for name, typ in types.items() if name in selected}
+    def autoparams_decorator(func: Callable) -> Callable:
+        # Get type hints for the function
+        try:
+            type_hints = get_type_hints(func)
+        except (NameError, AttributeError):
+            # If we can't get type hints, just return the original function
+            return func
         
-        wrapper: _ParametersInjection[T] = _ParametersInjection(**types)
-        return wrapper(fn)
-
+        # Remove 'return' type hint if present
+        if _RETURN in type_hints:
+            del type_hints[_RETURN]
+        
+        # Filter parameters based on selected if provided
+        if selected:
+            filtered_hints = {name: cls for name, cls in type_hints.items() if name in selected}
+        else:
+            filtered_hints = type_hints
+        
+        # Process union types - unwrap Union[A, B] to just A
+        params_to_inject = {}
+        for name, cls in filtered_hints.items():
+            params_to_inject[name] = _unwrap_union_arg(cls)
+        
+        # Use the existing _ParametersInjection class
+        if params_to_inject:
+            return _ParametersInjection(**params_to_inject)(func)
+        else:
+            return func
+    
     return autoparams_decorator
 
 
