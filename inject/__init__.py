@@ -142,8 +142,8 @@ class Binder(object):
         """Bind a class to a callable singleton constructor."""
         self._check_class(cls)
         if constructor is None:
-            raise InjectorException('Constructor cannot be None, key=%s' % cls)
-        
+            raise InjectorException(cls % 'Constructor cannot be None, key=%s')
+    
         b = _ConstructorBinding(constructor)
         self._bindings[cls] = b
         self._maybe_bind_forward(cls, b)
