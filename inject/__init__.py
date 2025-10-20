@@ -143,8 +143,6 @@ class Binder(object):
         self._check_class(cls)
         if constructor is None:
             raise InjectorException('Constructor cannot be None, key=%s' % cls)
-        
-        b = _ConstructorBinding(constructor)
         self._bindings[cls] = b
         self._maybe_bind_forward(cls, b)
 
