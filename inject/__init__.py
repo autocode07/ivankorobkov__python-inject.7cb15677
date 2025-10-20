@@ -229,11 +229,6 @@ class Injector(object):
                 raise InjectorException(
                     'Cannot create a runtime binding, the key is not callable, key=%s' % cls)
 
-            try:
-                instance = cls()
-            except TypeError as previous_error:
-                raise ConstructorTypeError(cls, previous_error)
-
             self._bindings[cls] = lambda: instance
 
             logger.debug(
