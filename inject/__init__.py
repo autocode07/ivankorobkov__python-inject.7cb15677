@@ -447,9 +447,9 @@ def autoparams(*selected: str) -> Callable:
     """
     def autoparams_decorator(fn: Callable[..., T]) -> Callable[..., T]:
         if inspect.isclass(fn):
-            types = get_type_hints(fn.__init__)
-        else:
             types = get_type_hints(fn)
+        else:
+            types = get_type_hints(fn.__init__)
 
         # Skip the return annotation.
         types = {name: typ for name, typ in types.items() if name != _RETURN}
@@ -460,7 +460,7 @@ def autoparams(*selected: str) -> Callable:
         # Filter types if selected args present.
         if selected:
             types = {name: typ for name, typ in types.items() if name in selected}
-        
+    
         wrapper: _ParametersInjection[T] = _ParametersInjection(**types)
         return wrapper(fn)
 
