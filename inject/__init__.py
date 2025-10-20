@@ -300,7 +300,7 @@ class _ParameterInjection(Generic[T]):
         return injection_wrapper
 
 
-class _ParametersInjection(Generic[T]):
+class _ParametersInjection():
     __slots__ = ('_params', )
 
     def __init__(self, **kwargs: Any) -> None:
