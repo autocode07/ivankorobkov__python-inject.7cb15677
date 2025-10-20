@@ -266,11 +266,14 @@ class _ConstructorBinding(Generic[T]):
 
 
 class _AttributeInjection(object):
-    def __init__(self, cls: Binding) -> None:
+
+    def __init__(self, cls: Binding) ->None:
+        """TODO: Implement this function"""
         self._cls = cls
 
-    def __get__(self, obj: Any, owner: Any) -> Injectable:
-        return instance(self._cls)
+    def __get__(self, obj: Any, owner: Any) ->Injectable:
+        """TODO: Implement this function"""
+        return get_injector_or_die().get_instance(self._cls)
 
 
 class _ParameterInjection(Generic[T]):
