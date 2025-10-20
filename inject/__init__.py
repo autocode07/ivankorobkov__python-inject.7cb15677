@@ -116,7 +116,7 @@ class ConstructorTypeError(TypeError):
         super(ConstructorTypeError, self).__init__("%s raised an error: %s" % (constructor, previous_error))
 
 
-class Binder(object):
+class Binder():
     _bindings: Dict[Binding, Constructor]
 
     def __init__(self) -> None:
