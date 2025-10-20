@@ -398,7 +398,8 @@ def instance(cls: Hashable) -> Injectable: ...
 
 def instance(cls: Binding) -> Injectable:
     """Inject an instance of a class."""
-    return get_injector_or_die().get_instance(cls)
+    injector = get_injector_or_die()
+    return injector.get_instance(cls)
 
 @overload
 def attr(cls: Type[T]) -> T: ...
